@@ -5,25 +5,66 @@
 <meta name="theme-color" content="#6b4cc2">
 <title>ماجراجویی در سرزمین دانش | علوم ششم</title>
 <style>
-:root{--ink:#26304a;--purple:#7254c7;--pink:#f17aa7;--mint:#4bbf9b;--gold:#f5bd4f;--paper:#fffdf8}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Vazirmatn",sans-serif;background:linear-gradient(145deg,#f4efff,#fff4f7 55%,#effcf8);color:var(--ink);line-height:1.9}
-button,input{font:inherit}button{cursor:pointer;border:0;border-radius:15px;padding:11px 18px;font-weight:bold}
-.wrap{max-width:960px;margin:auto;padding:18px}.hero{position:relative;overflow:hidden;border-radius:28px;padding:26px;background:linear-gradient(120deg,#5c49ae,#9873dc 55%,#ee8eaf);color:white;box-shadow:0 12px 30px #51428b2b}
-.hero h1{font-size:clamp(24px,4vw,38px);margin:5px 0}.hero p{margin:5px 0}.heroFlex{display:flex;align-items:center;justify-content:space-between;gap:18px}.teacher-photo{width:150px;height:180px;max-width:30%;object-fit:cover;object-position:center top;border:4px solid #ffffffcc;border-radius:22px;box-shadow:0 8px 18px #392c6530}
-.pill{display:inline-block;background:#ffffff30;border:1px solid #ffffff55;padding:4px 12px;border-radius:99px;font-size:13px}
-.panel{background:#ffffffed;border:1px solid #eee8ff;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 7px 22px #53427d0d}
-h2{margin:0 0 10px;color:#5b47a7;font-size:22px}h3{margin:0 0 8px}
-input{width:100%;border:2px solid #e5def8;border-radius:13px;padding:12px;background:#fff;margin:6px 0 14px;outline:none}
-input:focus{border-color:var(--purple)}.primary{background:linear-gradient(100deg,#7052c4,#9875df);color:#fff;box-shadow:0 5px 12px #7052c433}.secondary{background:#f0ebff;color:#5b47a7}.success{background:#e5f8f1;color:#187b5b}.muted{color:#707890;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.lesson{background:white;border:2px solid #eee8ff;border-radius:18px;padding:15px;text-align:right;transition:.2s;min-height:130px}.lesson:hover{transform:translateY(-3px);border-color:#c9baf5}.lesson strong{display:block;color:#5e49ad;font-size:17px}.lesson small{color:#778098}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{height:10px;background:#eeeaf7;border-radius:99px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#53c7a5,#8e72dc);width:0;transition:.3s}
-.note{background:#f7f3ff;border-right:5px solid #9276d7;border-radius:12px;padding:14px;margin:12px 0}.q{font-size:19px;font-weight:bold;margin:12px 0 18px}.option{display:block;width:100%;text-align:right;background:#faf9ff;border:2px solid #eee9fa;margin:9px 0;padding:12px 14px;border-radius:14px;color:var(--ink);font-weight:normal}.option:hover{border-color:#a18be1}.option:disabled{cursor:default;opacity:1}.option.correct{background:#e5f8f0;border-color:#47b88f}.option.wrong{background:#fff0f2;border-color:#ec8298}
-.feedback{padding:12px;border-radius:13px;margin:12px 0;font-weight:bold}.good{background:#e5f8f0;color:#187b5b}.bad{background:#fff0f2;color:#a63f58}.hidden{display:none!important}
-.badge{background:#fff2d7;color:#8a5b08;border-radius:99px;padding:5px 12px;font-size:13px}.footer{text-align:center;color:#7b7890;font-size:13px;padding:20px}
-.summary li{margin:5px 0}.celebrate{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}.confetti{position:absolute;top:-20px;width:9px;height:15px;animation:fall 1.8s linear forwards;border-radius:3px}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
-.result{font-size:30px;color:#5e49ad;font-weight:bold}.stars{font-size:26px;letter-spacing:4px;color:#f0ad37}
-@media(max-width:600px){.wrap{padding:10px}.panel{padding:15px}.hero{padding:19px}.teacher-photo{width:105px;height:132px;max-width:32%}.q{font-size:17px}}
+
+:root{--ink:#24304a;--purple:#6546bd;--pink:#ed78a6;--mint:#42b995;--gold:#f3b942;--paper:#fffdf9}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Vazirmatn",sans-serif;background:radial-gradient(circle at 8% 12%,#ffe2ef 0,transparent 23%),radial-gradient(circle at 92% 30%,#dff8ef 0,transparent 25%),linear-gradient(145deg,#f0ebff,#fff7f4 52%,#edf9ff);color:var(--ink);line-height:1.95}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#9b86d5 1px,transparent 1px);background-size:22px 22px;z-index:-1}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:16px;padding:12px 20px;font-weight:bold;transition:transform .2s,box-shadow .2s,filter .2s}
+button:hover{transform:translateY(-3px);filter:saturate(1.12)}
+button:active{transform:translateY(0) scale(.98)}
+.wrap{max-width:1020px;margin:auto;padding:20px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:30px;background:linear-gradient(115deg,#49358f 0%,#7658c8 48%,#ed83ac 100%);color:white;box-shadow:0 18px 38px #51428b35;border:1px solid #ffffff80}
+.hero:before,.hero:after{content:"";position:absolute;border:2px solid #ffffff30;border-radius:50%;pointer-events:none}
+.hero:before{width:240px;height:240px;left:-75px;top:-120px;box-shadow:0 0 0 22px #ffffff0b,0 0 0 46px #ffffff0b}
+.hero:after{width:130px;height:130px;right:42%;bottom:-100px;box-shadow:0 0 0 18px #ffffff12}
+.heroFlex{display:flex;align-items:center;justify-content:space-between;gap:22px;position:relative;z-index:1}
+.hero h1{font-size:clamp(25px,4.5vw,42px);line-height:1.5;margin:8px 0;text-shadow:0 3px 12px #35236b55}
+.hero p{margin:5px 0;font-size:16px;color:#fff9}
+.teacher-photo{width:158px;height:188px;max-width:30%;object-fit:cover;object-position:center top;border:5px solid #ffffffdf;border-radius:24px;box-shadow:0 12px 25px #30205b55}
+.pill{display:inline-block;background:#ffffff25;border:1px solid #ffffff70;padding:5px 14px;border-radius:99px;font-size:13px;backdrop-filter:blur(5px)}
+.panel{background:#ffffffed;border:1px solid #e8e0fb;border-radius:25px;padding:23px;margin:18px 0;box-shadow:0 10px 28px #53427d12;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;right:0;width:90px;height:5px;background:linear-gradient(90deg,#ed83ac,#8d70d5,#56c6a4);border-radius:0 0 0 8px}
+h2{margin:0 0 12px;color:#5843a5;font-size:23px}
+h3{margin:0 0 8px}
+input{width:100%;border:2px solid #e5def8;border-radius:15px;padding:13px 15px;background:#fff;margin:7px 0 15px;outline:none;transition:.2s}
+input:focus{border-color:var(--purple);box-shadow:0 0 0 4px #7254c71a}
+.primary{background:linear-gradient(105deg,#6246b7,#9876df);color:#fff;box-shadow:0 7px 16px #7052c43b}
+.primary:hover{box-shadow:0 11px 22px #7052c455}
+.secondary{background:#f0ebff;color:#5b47a7;border:1px solid #e0d6fa}
+.success{background:#e5f8f1;color:#187b5b}
+.muted{color:#707890;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:15px}
+.lesson{background:linear-gradient(145deg,#fff 15%,#f9f6ff);border:1.5px solid #e8e0fa;border-radius:21px;padding:18px;text-align:right;transition:.25s;min-height:145px;box-shadow:0 5px 13px #51428b0b;position:relative;overflow:hidden}
+.lesson:after{content:"✦";position:absolute;left:13px;bottom:1px;font-size:38px;color:#8e72dc16}
+.lesson:hover{transform:translateY(-5px) scale(1.01);border-color:#b9a7ef;box-shadow:0 13px 25px #51428b1c;background:linear-gradient(145deg,#fff,#f2edff)}
+.lesson strong{display:block;color:#5e49ad;font-size:17px;margin-bottom:6px}
+.lesson small{color:#778098}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{height:13px;background:#eeeaf7;border-radius:99px;overflow:hidden;margin:15px 0;box-shadow:inset 0 2px 4px #47376c12}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#53c7a5,#8e72dc,#ed83ac);width:0;transition:width .45s;border-radius:99px}
+.note{background:linear-gradient(110deg,#f7f3ff,#fff8fb);border-right:5px solid #9276d7;border-radius:15px;padding:16px;margin:14px 0;box-shadow:0 4px 12px #7254c710}
+.q{font-size:20px;font-weight:bold;margin:17px 0 20px;padding:16px 18px;background:linear-gradient(100deg,#f5f0ff,#fff8fb);border-radius:17px;border:1px solid #eee6fc}
+.option{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid #e9e4f5;margin:10px 0;padding:13px 15px;border-radius:16px;color:var(--ink);font-weight:normal;box-shadow:0 3px 9px #43326c08;transition:.2s}
+.option:hover{border-color:#a18be1;background:#faf8ff;transform:translateX(-3px)}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:linear-gradient(100deg,#e5f8f0,#f4fff9);border-color:#47b88f;box-shadow:0 0 0 2px #47b88f20}
+.option.wrong{background:#fff0f2;border-color:#ec8298}
+.feedback{padding:14px 16px;border-radius:15px;margin:14px 0;font-weight:bold;animation:popIn .3s ease}
+.good{background:#e5f8f0;color:#187b5b;border:1px solid #b9ead7}
+.bad{background:#fff0f2;color:#a63f58;border:1px solid #f5c6d0}
+.hidden{display:none!important}
+.badge{background:linear-gradient(100deg,#fff2d7,#fff8e9);color:#8a5b08;border:1px solid #f8e4b7;border-radius:99px;padding:6px 13px;font-size:13px}
+.footer{text-align:center;color:#77748d;font-size:13px;padding:24px}
+.summary li{margin:7px 0;padding-right:3px}
+.celebrate{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti{position:absolute;top:-20px;width:10px;height:16px;animation:fall 1.8s linear forwards;border-radius:3px}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.result{font-size:32px;color:#5e49ad;font-weight:bold;text-shadow:0 3px 12px #7254c722}
+.stars{font-size:27px;letter-spacing:4px;color:#f0ad37}
+@media(max-width:600px){.wrap{padding:10px}.panel{padding:17px;border-radius:21px}.hero{padding:19px;border-radius:23px}.heroFlex{gap:12px}.teacher-photo{width:105px;height:132px;max-width:32%;border-radius:18px}.q{font-size:17px;padding:13px}.lesson{min-height:125px}}
+
 </style>
 </head>
 <body><div class="wrap">
