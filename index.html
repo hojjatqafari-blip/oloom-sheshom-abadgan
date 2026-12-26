@@ -105,35 +105,35 @@ h2{color:#4d42b5}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 
-/* صفحه‌ی آغاز تمام‌صفحه با همان تصویر جلد */
-#welcome{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2.5vh,24px);overflow:hidden;background:#17213b url("cover.png") center center/cover no-repeat;z-index:50}
-#welcome:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,25,61,.78),rgba(34,25,80,.48) 55%,rgba(11,35,55,.68));}
-.welcome-content{position:relative;z-index:1;width:min(680px,100%);max-height:100%;overflow:auto;box-sizing:border-box;padding:clamp(16px,3.5vh,34px) clamp(18px,4vw,42px);text-align:center;color:#fff;border:2px solid #ffffffa8;border-radius:clamp(18px,3vw,30px);background:linear-gradient(145deg,#ffffff30,#ffffff18);box-shadow:0 24px 70px #07132c80;backdrop-filter:blur(5px)}
-.welcome-kicker{display:inline-block;padding:7px 18px;border:1px solid #ffffffa8;border-radius:999px;background:#ffffff24;font-size:clamp(12px,2vw,16px);font-weight:bold}
-.welcome-content h1{margin:clamp(8px,1.8vh,18px) 0 6px;font-size:clamp(27px,5.5vw,52px);line-height:1.4;color:#fff;text-shadow:0 4px 0 #30226c,0 8px 24px #10152f}
-.welcome-content p{margin:8px 0 16px;font-size:clamp(14px,2.2vw,21px);font-weight:bold;text-shadow:0 2px 8px #10152f}
-.welcome-content label{display:block;margin:12px 0 7px;font-weight:bold;font-size:clamp(14px,2vw,18px)}
-.welcome-content input{display:block;width:min(420px,100%);box-sizing:border-box;margin:0 auto 14px;padding:12px 16px;border:2px solid #ffffffc9;border-radius:14px;background:#fff;color:#17213b;text-align:center;font:inherit;font-size:16px}
-.welcome-content .primary{font-size:clamp(17px,2.5vw,22px);padding:13px 30px;border:2px solid #fff;box-shadow:0 7px 0 #b93668,0 12px 28px #10152f70}
-#welcome.hidden{display:none!important}
-#appWrap.hidden{display:none!important}
-#appFooter.hidden{display:none!important}
-@media(max-width:600px){#welcome{padding:10px;background-position:center center}.welcome-content{width:100%;padding:16px 14px;border-radius:20px}.welcome-content h1{font-size:clamp(25px,8vw,38px)}.welcome-content p{line-height:1.5;margin-bottom:10px}.welcome-content input{padding:11px 12px}}
-@media(max-height:620px){.welcome-content{padding-top:10px;padding-bottom:10px}.welcome-content h1{margin:5px 0;font-size:clamp(23px,5vh,36px)}.welcome-content p{margin:5px 0 8px}.welcome-content label{margin:6px 0}.welcome-content input{margin-bottom:8px;padding:8px 12px}}
-
-@media(max-width:600px){#welcome{padding:14px;background-position:center center}.welcome-content{padding:28px 18px;border-radius:24px}.welcome-content h1{font-size:clamp(28px,9vw,42px)}.welcome-content p{line-height:1.9}}
-
+/* صفحه آغاز: تصویر اصلی بدون پنل بزرگ؛ فرم کوچک و دکمه روی دکمه سبزِ داخل تصویر */
+#welcome{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;z-index:50;background:#17213b url("cover.png") center center/contain no-repeat;}
+#welcome:before{content:none}
+.welcome-content{position:absolute;inset:0;width:100%;height:100%;max-height:none;overflow:visible;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.welcome-kicker{display:none}
+.welcome-content label{position:absolute;bottom:26%;left:13%;width:74%;margin:0;padding:4px 8px;text-align:center;color:#fff;font-size:clamp(12px,2.7vw,16px);font-weight:bold;text-shadow:0 2px 5px #17213b;background:#17213b99;border-radius:10px}
+.welcome-content input{position:absolute;bottom:19%;left:13%;width:74%;height:52px;margin:0;padding:10px 14px;border:2px solid #fff;border-radius:16px;background:#ffffffed;color:#17213b;text-align:center;font:inherit;font-size:16px;box-shadow:0 5px 16px #17213b55}
+.welcome-content input::placeholder{color:#626b7d}
+.welcome-content .primary{position:absolute;bottom:5.5%;left:15%;width:70%;height:13%;min-height:58px;padding:0;opacity:0;border:0;border-radius:60px;box-shadow:none;color:transparent;background:transparent;font-size:0}
+.welcome-content .primary:focus-visible{opacity:.12;outline:4px solid #ffca43;outline-offset:3px}
+#welcome.hidden,#appWrap.hidden,#appFooter.hidden{display:none!important}
+@media(max-height:650px){
+ .welcome-content label{bottom:27%}
+ .welcome-content input{bottom:19%;height:44px}
+ .welcome-content .primary{bottom:5%;height:13%}
+}
+@media(min-width:700px){
+ #welcome{background-size:contain;background-color:#17213b}
+ .welcome-content label,.welcome-content input{left:calc(50% - 220px);width:440px}
+ .welcome-content .primary{left:calc(50% - 220px);width:440px}
+}
 </style>
 </head>
 <body>
 <section id="welcome" aria-label="صفحه آغاز بازی">
   <div class="welcome-content">
-    <span class="welcome-kicker">بازی آموزشی تعاملی • علوم تجربی ششم</span>
-    <h1>ماجراجویی در سرزمین دانش</h1>
-    <p>۷ ایستگاه علمی؛ ۷۰ چالش برای نجات گنج دانایی!</p>
     <label for="student">نام و نام خانوادگی دانش‌آموز</label>
-    <input id="student" maxlength="40" placeholder="مثلاً: نرگس احمدی" autocomplete="name">
-    <button class="primary" type="button" onclick="beginFromCover()">شروع ماجراجویی 🚀</button>
+    <input id="student" maxlength="40" placeholder="نام و نام خانوادگی را وارد کن" autocomplete="name">
+    <button class="primary" type="button" aria-label="شروع ماجراجویی" onclick="beginFromCover()">شروع ماجراجویی</button>
   </div>
 </section>
 <button id="soundToggle" class="sound-toggle" type="button" onclick="toggleSound()">🔊 صدا روشن</button>
