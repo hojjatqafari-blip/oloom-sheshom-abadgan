@@ -105,39 +105,35 @@ h2{color:#4d42b5}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 
-/* صفحه آغاز: تصویر اصلی بدون پنل بزرگ؛ فرم کوچک و دکمه روی دکمه سبزِ داخل تصویر */
-#welcome{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;z-index:50;background:#17213b url("cover.png") center center/contain no-repeat;}
+/* صفحه اول: فقط دکمه شروع روی تصویر اصلی؛ ورود نام در صفحه دوم */
+#welcome{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;z-index:50;background:#17213b url("cover.png") center center/contain no-repeat}
 #welcome:before{content:none}
-.welcome-content{position:absolute;inset:0;width:100%;height:100%;max-height:none;overflow:visible;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
-.welcome-kicker{display:none}
-.welcome-content label{position:absolute;bottom:26%;left:13%;width:74%;margin:0;padding:4px 8px;text-align:center;color:#fff;font-size:clamp(12px,2.7vw,16px);font-weight:bold;text-shadow:0 2px 5px #17213b;background:#17213b99;border-radius:10px}
-.welcome-content input{position:absolute;bottom:19%;left:13%;width:74%;height:52px;margin:0;padding:10px 14px;border:2px solid #fff;border-radius:16px;background:#ffffffed;color:#17213b;text-align:center;font:inherit;font-size:16px;box-shadow:0 5px 16px #17213b55}
-.welcome-content input::placeholder{color:#626b7d}
+.welcome-content{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
 .welcome-content .primary{position:absolute;bottom:5.5%;left:15%;width:70%;height:13%;min-height:58px;padding:0;opacity:0;border:0;border-radius:60px;box-shadow:none;color:transparent;background:transparent;font-size:0}
 .welcome-content .primary:focus-visible{opacity:.12;outline:4px solid #ffca43;outline-offset:3px}
 #welcome.hidden,#appWrap.hidden,#appFooter.hidden{display:none!important}
-@media(max-height:650px){
- .welcome-content label{bottom:27%}
- .welcome-content input{bottom:19%;height:44px}
- .welcome-content .primary{bottom:5%;height:13%}
-}
-@media(min-width:700px){
- #welcome{background-size:contain;background-color:#17213b}
- .welcome-content label,.welcome-content input{left:calc(50% - 220px);width:440px}
- .welcome-content .primary{left:calc(50% - 220px);width:440px}
-}
+#start{max-width:620px;margin:clamp(35px,10vh,100px) auto 18px;text-align:center;padding:clamp(22px,5vw,38px)}
+#start input{display:block;max-width:440px;margin:12px auto 18px;text-align:center}
+#start .primary{min-width:190px}
+@media(max-height:650px){.welcome-content .primary{bottom:5%;height:13%}}
+@media(min-width:700px){#welcome{background-size:contain;background-color:#17213b}.welcome-content .primary{left:calc(50% - 220px);width:440px}}
 </style>
 </head>
 <body>
 <section id="welcome" aria-label="صفحه آغاز بازی">
   <div class="welcome-content">
-    <label for="student">نام و نام خانوادگی دانش‌آموز</label>
-    <input id="student" maxlength="40" placeholder="نام و نام خانوادگی را وارد کن" autocomplete="name">
-    <button class="primary" type="button" aria-label="شروع ماجراجویی" onclick="beginFromCover()">شروع ماجراجویی</button>
+    <button class="primary" type="button" aria-label="شروع بازی" onclick="beginFromCover()">شروع بازی</button>
   </div>
 </section>
 <button id="soundToggle" class="sound-toggle" type="button" onclick="toggleSound()">🔊 صدا روشن</button>
 <div class="wrap hidden" id="appWrap">
+<section id="start" class="panel">
+  <h2>به سرزمین ماجراجویی خوش آمدی! 🌟</h2>
+  <p>برای ثبت امتیازها، نام و نام خانوادگی خودت را وارد کن.</p>
+  <label for="student"><strong>نام و نام خانوادگی دانش‌آموز</strong></label>
+  <input id="student" maxlength="40" placeholder="مثلاً: نرگس احمدی" autocomplete="name">
+  <button class="primary" type="button" onclick="begin()">ورود به بازی 🚀</button>
+</section>
 <section id="choose" class="panel hidden"><div class="topline"><h2>نقشه‌ی هفت ایستگاه علمی</h2><span class="badge" id="player"></span></div><p>برای هر درس ابتدا نکات کلیدی را مرور کن و سپس به ۱۰ پرسش آن ایستگاه پاسخ بده.</p><div class="grid" id="lessons"></div><div class="note">🎯 هر پاسخ درست یک ستاره و ۱۰ امتیاز دارد. برای هر پرسش فقط یک گزینه درست وجود دارد.</div><div class="topline"><strong>امتیاز کل: <span id="total">۰</span> از ۷۰۰</strong><button class="secondary" onclick="showOverall()">کارنامه من</button></div></section>
 
 <section id="review" class="panel hidden"><div class="topline"><span class="badge" id="lessonTag"></span><span class="muted">مرحله‌ی مرور</span></div><h2 id="reviewTitle"></h2><div class="note"><strong>نکات کلیدی این درس</strong><ul class="summary" id="summary"></ul></div><p class="muted">با دقت مرور کن؛ بعد از شروع آزمون می‌توانی دانسته‌هایت را به کار ببری.</p><button class="primary" onclick="startQuiz()">ورود به چالش‌های این ایستگاه ✨</button> <button class="secondary" onclick="backToMap()">بازگشت به نقشه</button></section>
@@ -243,9 +239,9 @@ const lessons=[
 ];
 let student="",current=0,index=0,score=0,answers=Array(7).fill(null),locked=false;
 const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-function beginFromCover(){student=document.getElementById("student").value.trim();if(!student){alert("لطفاً نام و نام خانوادگی را وارد کن.");document.getElementById("student").focus();return;}document.getElementById("player").textContent="کاوشگر: "+student;renderLessons();document.getElementById("welcome").classList.add("hidden");document.getElementById("appWrap").classList.remove("hidden");document.getElementById("appFooter").classList.remove("hidden");show("choose");playTone("win");}
+function beginFromCover(){document.getElementById("welcome").classList.add("hidden");document.getElementById("appWrap").classList.remove("hidden");document.getElementById("appFooter").classList.remove("hidden");show("start");playTone("tap");document.getElementById("student").focus();}
 function show(id){["start","choose","review","quiz","finish","overall"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));}
-function begin(){student=document.getElementById("student").value.trim();if(!student){alert("لطفاً نام و نام خانوادگی را وارد کن.");return;}document.getElementById("player").textContent="کاوشگر: "+student;renderLessons();show("choose");playTone("win");}
+function begin(){student=document.getElementById("student").value.trim();if(!student){alert("لطفاً نام و نام خانوادگی را وارد کن.");document.getElementById("student").focus();return;}document.getElementById("player").textContent="کاوشگر: "+student;renderLessons();show("choose");playTone("win");}
 function renderLessons(){let el=document.getElementById("lessons");el.innerHTML="";lessons.forEach((l,i)=>{let b=document.createElement("button");b.className="lesson";b.innerHTML=`<strong>${l.icon} ایستگاه ${fa(i+1)}: ${l.title}</strong><small>۱۰ چالش علمی • امتیاز: ${fa(answers[i]===null?0:answers[i])} از ۱۰۰</small><br><span class="muted">${answers[i]===null?"آماده‌ی شروع":"انجام‌شده ✓"}</span>`;b.onclick=()=>openLesson(i);el.appendChild(b);});document.getElementById("total").textContent=fa(answers.reduce((a,b)=>a+(b||0),0));}
 function openLesson(i){current=i;document.getElementById("lessonTag").textContent="ایستگاه "+fa(i+1);document.getElementById("reviewTitle").textContent=lessons[i].title;document.getElementById("summary").innerHTML=lessons[i].summary.map(s=>"<li>"+s+"</li>").join("");show("review");}
 function backToMap(){renderLessons();show("choose");}
